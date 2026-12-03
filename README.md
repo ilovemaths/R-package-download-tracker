@@ -2,7 +2,7 @@
 
 Public research software monitoring for the ilovemaths R package portfolio.
 
-**CRAN data through:** 2026-12-01 (UTC).  **Public metrics snapshot:** 2026-12-03T18:35:33Z.
+**CRAN data through:** 2026-12-01 (UTC).  **Public metrics snapshot:** 2026-12-03T19:02:14Z.
 
 **Combined recorded CRAN downloads:** 2,856
 
