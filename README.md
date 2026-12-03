@@ -1,6 +1,13 @@
-# R package download tracker
+# Research Software Adoption and Impact Observatory
 
-Public research software monitoring for the ilovemaths R package portfolio.
+<!-- wp8-branding -->
+<img src="docs/assets/kwasu-logo.png" alt="Kwara State University crest" width="140">
+
+**Kabir Opeyemi Olorede, Ph.D.**
+
+Department of Statistics and Mathematical Sciences, Kwara State University, Nigeria.
+
+Public research software monitoring for the ilovemaths R package portfolio. Personal research software monitoring initiative; not an official university publication.
 
 **CRAN data through:** 2026-12-01 (UTC).  **Public metrics snapshot:** 2026-12-03T19:02:14Z.
 

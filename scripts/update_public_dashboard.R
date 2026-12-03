@@ -95,5 +95,7 @@ html <- c('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 '<section class="panel"><h2>Historical trends</h2><img src="assets/monthly_downloads.png" alt="Monthly download counts"><img src="assets/cumulative_downloads.png" alt="Cumulative download counts"><img src="assets/total_downloads.png" alt="Total download counts by package"></section>',
 '<section class="panel"><h2>Methods and interpretation</h2><ul>',paste0('<li>',esc(notes),'</li>'),'</ul><p><a href="https://github.com/ilovemaths/R-package-download-tracker">Source code, CSV data and validation reports</a></p></section></main></body></html>')
 writeLines(enc2utf8(html),'docs/index.html',useBytes=TRUE)
+source('scripts/brand_dashboard.R')
+brand_dashboard()
 stopifnot(file.info('docs/index.html')$size>0, file.info('README.md')$size>0)
 cat('\nWP7 PUBLIC DASHBOARD UPDATE: PASS\n');print(rows,row.names=FALSE)

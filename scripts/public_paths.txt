@@ -35,3 +35,5 @@ docs/index.html
 docs/assets/monthly_downloads.png
 docs/assets/cumulative_downloads.png
 docs/assets/total_downloads.png
+scripts/brand_dashboard.R
+docs/assets/kwasu-logo.png

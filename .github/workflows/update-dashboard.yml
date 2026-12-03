@@ -116,6 +116,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/public-site/assets"
           cp docs/index.html "$RUNNER_TEMP/public-site/"
           cp docs/assets/monthly_downloads.png docs/assets/cumulative_downloads.png docs/assets/total_downloads.png "$RUNNER_TEMP/public-site/assets/"
+          cp docs/assets/kwasu-logo.png "$RUNNER_TEMP/public-site/assets/"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/public-site
