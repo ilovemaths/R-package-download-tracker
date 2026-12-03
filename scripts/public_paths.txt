@@ -37,3 +37,6 @@ docs/assets/cumulative_downloads.png
 docs/assets/total_downloads.png
 scripts/brand_dashboard.R
 docs/assets/kwasu-logo.png
+scripts/collect_geography.R
+.github/workflows/update-geography.yml
+data/geography/daily_country_downloads.csv
