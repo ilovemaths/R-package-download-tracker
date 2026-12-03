@@ -1,2 +1,44 @@
-# R-package-download-tracker
-Automated monitoring and historical analysis of R package downloads and research software impact metrics.
+# R package download tracker
+
+Public research software monitoring for the ilovemaths R package portfolio.
+
+**CRAN data through:** 2026-12-01 (UTC).  **Public metrics snapshot:** 2026-12-03T18:35:33Z.
+
+**Combined recorded CRAN downloads:** 2,856
+
+| Package | Total CRAN | Last 7 days | Last 30 days | Release assets downloads | Stars | Forks | Codecov badge |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| risdr | 1,249 | 63 | 409 | 0 | 0 | 0 | 90% |
+| spfcICOMP | 850 | 52 | 338 | 0 | 0 | 0 | 55% |
+| ssurvdr | 757 | 79 | 477 | 0 | 0 | 0 | 84% |
+
+## Download history
+
+![Monthly downloads](figures/monthly_downloads.png)
+
+![Cumulative downloads](figures/cumulative_downloads.png)
+
+## Data and reproducibility
+
+- [Daily CRAN history](data/cran/daily_downloads.csv)
+- [Full returned CRAN history](data/cran/daily_downloads_full.csv)
+- [Monthly summary](data/cran/monthly_downloads.csv)
+- [Annual summary](data/cran/annual_downloads.csv)
+- [Public metrics history](data/public/github_codecov_snapshots.csv)
+- [Portfolio summary](data/public/portfolio_summary.csv)
+- [Coverage baseline](data/coverage/coverage_baseline_20261203.csv)
+- [Aggregation audit](reports/cran_aggregation_audit.csv)
+- [Provenance](reports/cran_data_provenance.csv)
+
+## Interpretation
+
+- CRAN statistics are recorded download events from the RStudio/Posit CRAN mirror via cranlogs, not worldwide totals or unique users. Provider-returned zeros may reflect missing underlying logs.
+- GitHub release download counts cover currently available uploaded assets, not automatic source archives or Git clones. GitHub and CRAN counts are not added together.
+- Codecov values are branch-badge snapshots (often rounded), not exact new test measurements. Missing values remain unavailable.
+- Privileged GitHub traffic and credentials are excluded. Historical CRAN data are refreshed over a 14-day overlap; new packages are backfilled from 2012-10-01. Older corrections require a deliberate full refresh.
+
+## Automation
+
+Updated daily via GitHub Actions at 05:17 UTC (06:17 WAT), subject to service availability. [Workflow](.github/workflows/update-dashboard.yml).
+
+[Web dashboard](https://ilovemaths.github.io/R-package-download-tracker/)

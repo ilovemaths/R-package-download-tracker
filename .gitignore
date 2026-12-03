@@ -1,0 +1,20 @@
+
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+.env
+credentials.json
+*.pem
+*.key
+# Privileged or local-only monitoring outputs
+/data/github/
+/data/summary/github_repository_summary.csv
+/data/summary/github_traffic_summary.csv
+/data/summary/research_software_summary.csv
+/reports/github_access_audit.csv
+/figures/github_*.png
+/figures/github_*.pdf
+/scripts/track_github_downloads.R
+/reports/cran_session_info.txt

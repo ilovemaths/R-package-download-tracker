@@ -1,0 +1,4 @@
+"package","first_positive_date","data_through","total_downloads","last_7_days","last_30_days","last_90_days","last_365_days","observed_days","zero_returned_days","mean_daily_downloads","median_daily_downloads","sd_daily_downloads","maximum_daily_downloads","peak_download_date","download_share_percent"
+"risdr",2026-07-28,2026-12-01,1249,63,409,954,1249,127,1,9.83464566929134,8,7.03366483029167,36,2026-09-22,43.7324929971989
+"spfcICOMP",2026-09-03,2026-12-01,850,52,338,850,850,90,0,9.44444444444444,7,7.39132669837069,39,2026-11-16,29.7619047619048
+"ssurvdr",2026-10-21,2026-12-01,757,79,477,757,757,42,0,18.0238095238095,16,9.68652092201271,38,2026-10-24,26.5056022408964
