@@ -75,16 +75,99 @@ parser_check <- function() {
   x <- data.table::fread(text='record,country\n1,NA\n2,"NA"\n3,"NG"\n4,',colClasses='character',na.strings=c('NA',''))
   stopifnot(is.na(x$country[1]),identical(x$country[2],'NA'),identical(x$country[3],'NG'),is.na(x$country[4]))
 }
+geo_fallback <- function (path, day, packages)
+{
+    con <- gzfile(path, open = "rt")
+    on.exit(close(con), add = TRUE)
+    strict_lines <- function(n) withCallingHandlers(readLines(con, n = n, warn = TRUE), warning = function(w) stop("Fallback log read warning: ",
+        conditionMessage(w), call. = FALSE))
+    header_line <- strict_lines(1L)
+    stopifnot(length(header_line) == 1L)
+    decode <- function(x) {
+        quoted <- startsWith(x, "\"") & endsWith(x, "\"")
+        x[quoted] <- substring(x[quoted], 2L, nchar(x[quoted]) - 1L)
+        x
+    }
+    header <- decode(strsplit(header_line, ",", fixed = TRUE)[[1L]])
+    required <- c("date", "package", "country")
+    positions <- match(required, header)
+    stopifnot(!anyNA(positions), !anyDuplicated(header), header[1L] == "date", all(grepl("^[A-Za-z][A-Za-z0-9_]*$",
+        header)))
+    field <- "(?:\"(?:[^\"\\\\]|\\\\.|\"\")*\"|[^\",\\r\\n]*)"
+    fields <- rep(field, length(header))
+    fields[positions] <- paste0("(", field, ")")
+    pattern <- paste0("^", paste(fields, collapse = ","), "$")
+    capture_order <- match(positions, sort(positions))
+    chunks <- list()
+    n_records <- 0
+    repeat {
+        lines <- strict_lines(100000L)
+        if (!length(lines))
+            break
+        valid_shape <- grepl(pattern, lines, perl = TRUE, useBytes = TRUE)
+        valid_date <- startsWith(lines, paste0(day, ",")) | startsWith(lines, paste0("\"", day, "\","))
+        if (!all(valid_shape & valid_date)) {
+            stop("Fallback rejected an invalid record structure/date in ", day, " at data row ", n_records +
+                which(!(valid_shape & valid_date))[1L], call. = FALSE)
+        }
+        n_records <- n_records + length(lines)
+        candidate <- rep(FALSE, length(lines))
+        for (p in packages) candidate <- candidate | grepl(p, lines, fixed = TRUE, useBytes = TRUE)
+        if (!any(candidate))
+            next
+        selected <- lines[candidate]
+        matches <- regmatches(selected, regexec(pattern, selected, perl = TRUE, useBytes = TRUE))
+        stopifnot(all(lengths(matches) == 4L))
+        tokens <- do.call(rbind, lapply(matches, function(m) m[-1L][capture_order]))
+        package <- decode(tokens[, 2L])
+        keep <- package %in% packages
+        if (!any(keep))
+            next
+        country_token <- tokens[keep, 3L]
+        country <- decode(country_token)
+        country[country_token %in% c("NA", "", "\"\"")] <- NA
+        chunks[[length(chunks) + 1L]] <- data.table::data.table(date = decode(tokens[keep, 1L]), package = package[keep],
+            country = country)
+    }
+    stopifnot(n_records > 0)
+    d <- if (length(chunks))
+        data.table::rbindlist(chunks)
+    else data.table::data.table(date = character(), package = character(), country = character())
+    stopifnot(all(d$date == day), all(d$package %in% packages))
+    list(data = d, raw_records = n_records, origin = "cloud_raw_log_fallback")
+}
+read_daily_geo <- function (path, day, packages)
+{
+    warnings <- character()
+    raw <- withCallingHandlers(data.table::fread(path, select = c("date", "package", "country"), colClasses = "character",
+        na.strings = c("NA", ""), showProgress = FALSE), warning = function(w) {
+        warnings <<- c(warnings, conditionMessage(w))
+        invokeRestart("muffleWarning")
+    })
+    if (length(warnings)) {
+        recognised <- startsWith(warnings, "Found and resolved improper quoting") | startsWith(warnings,
+            "Previous fread() session was not cleaned up properly. Cleaned up ok")
+        if (!all(recognised))
+            stop("Unrecognised fread warning; date rejected.", call. = FALSE)
+        rm(raw)
+        invisible(gc())
+        cat("Strict fallback parser invoked | ", day, "\n", sep = "")
+        return(geo_fallback(path, day, packages))
+    }
+    stopifnot(nrow(raw) > 0L, !anyNA(raw$date), all(raw$date == day))
+    n <- nrow(raw)
+    d <- raw[raw$package %in% packages]
+    list(data = d, raw_records = n, origin = "cloud_raw_log")
+}
 collect_day <- function(day,r) {
   url <- source_url(day); f <- tempfile(fileext='.csv.gz'); on.exit(unlink(f),add=TRUE)
   # Public HTTP source: no tokens, cookies or authentication. Transport is not authenticated.
   response <- httr2::request(url) |> httr2::req_timeout(600) |> httr2::req_retry(max_tries=2) |> httr2::req_perform(path=f)
   stopifnot(httr2::resp_status(response)==200L,identical(readBin(f,'raw',n=2L),as.raw(c(31,139))))
   bytes <- file.info(f)$size
-  raw <- withCallingHandlers(data.table::fread(f,select=c('date','package','country'),colClasses='character',na.strings=c('NA',''),showProgress=FALSE),warning=function(w) stop(conditionMessage(w),call.=FALSE))
-  stopifnot(nrow(raw)>0L,!anyNA(raw$date),all(raw$date==day))
-  n <- nrow(raw)
-  d <- raw[raw$package %in% r$packages]; rm(raw); invisible(gc())
+  parsed <- read_daily_geo(f, day, r$packages)
+  n <- parsed$raw_records
+  d <- parsed$data
   codes <- unique(na.omit(countrycode::codelist$iso2c))
   d$country <- toupper(trimws(d$country)); d$country[is.na(d$country)|!d$country %in% codes] <- 'UNKNOWN'
   counts <- as.data.frame(d[,list(downloads=.N),by=c('package','country')]); stopifnot(sum(counts$downloads)==nrow(d))
@@ -93,7 +176,7 @@ collect_day <- function(day,r) {
     p <- e$package[i]; z <- counts[counts$package==p,,drop=FALSE]
     stopifnot(sum(z$downloads)==e$downloads[i])
     if(!nrow(z)) z <- data.frame(package=p,country='NONE',downloads=0L)
-    data.frame(date=day,package=p,country=z$country,downloads=z$downloads,reference_downloads=e$downloads[i],raw_records=n,compressed_bytes=bytes,source_url=url,origin='cloud_raw_log',retrieved_utc=format(Sys.time(),'%Y-%m-%dT%H:%M:%SZ',tz='UTC'))
+    data.frame(date=day,package=p,country=z$country,downloads=z$downloads,reference_downloads=e$downloads[i],raw_records=n,compressed_bytes=bytes,source_url=url,origin=parsed$origin,retrieved_utc=format(Sys.time(),'%Y-%m-%dT%H:%M:%SZ',tz='UTC'))
   }))
   validate_archive(out); out
 }
