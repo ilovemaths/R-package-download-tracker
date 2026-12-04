@@ -101,12 +101,20 @@ run_geography <- function() {
   stopifnot(all(vapply(c('data.table','R.utils','httr2','countrycode'),requireNamespace,quietly=TRUE,FUN.VALUE=logical(1))))
   parser_check()
   r <- read_reference(); a <- read_geo(archive_path); validate_archive(a)
-  max_days <- as.integer(Sys.getenv('GEO_MAX_DAYS','1')); stopifnot(length(max_days)==1L,!is.na(max_days),max_days>=1L,max_days<=7L)
+  max_days <- as.integer(Sys.getenv('GEO_MAX_DAYS','1')); stopifnot(length(max_days)==1L,!is.na(max_days),max_days>=1L,max_days<=30L)
   pending <- r$dates[!vapply(r$dates,function(day) reconciled_day(a,day,r),logical(1))]
   cat('Eligible dates:',length(r$dates),' | Pending or revised:',length(pending),'\n')
   if(!length(pending)) {cat('GEOGRAPHY ARCHIVE UP TO DATE\n');return(invisible(NULL))}
   successes <- 0L
+  batch_started <- Sys.time()
   for(day in head(pending,max_days)) {
+    elapsed_minutes <- as.numeric(
+      difftime(Sys.time(), batch_started, units='mins')
+    )
+    if(elapsed_minutes >= 45) {
+      cat('Batch time budget reached.\n')
+      break
+    }
     cat('Processing ',day,'\n',sep='')
     result <- tryCatch(collect_day(day,r),error=function(e) {message('Date not accepted: ',day,' | ',conditionMessage(e));NULL})
     if(is.null(result)) next
