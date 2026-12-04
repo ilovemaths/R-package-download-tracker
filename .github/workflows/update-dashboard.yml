@@ -45,7 +45,8 @@ jobs:
             'openssl',
             'httr',
             'jsonlite',
-            'tibble'
+            'tibble',
+            'countrycode'
           )
 
           missing <- required[!vapply(
@@ -94,6 +95,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: Rscript scripts/update_public_dashboard.R
+      - name: Build reconciled international reach dashboard
+        run: Rscript scripts/build_geography_dashboard.R
       - name: Commit public outputs only
         shell: bash
         run: |
@@ -115,6 +118,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/public-site/assets"
           cp docs/index.html "$RUNNER_TEMP/public-site/"
+          cp docs/international-reach.html "$RUNNER_TEMP/public-site/"
           cp docs/assets/monthly_downloads.png docs/assets/cumulative_downloads.png docs/assets/total_downloads.png "$RUNNER_TEMP/public-site/assets/"
           cp docs/assets/kwasu-logo.png "$RUNNER_TEMP/public-site/assets/"
       - uses: actions/upload-pages-artifact@v4

@@ -40,3 +40,8 @@ docs/assets/kwasu-logo.png
 scripts/collect_geography.R
 .github/workflows/update-geography.yml
 data/geography/daily_country_downloads.csv
+scripts/geography_analysis.R
+scripts/geography_render.R
+scripts/geography_template.html
+scripts/build_geography_dashboard.R
+docs/international-reach.html
