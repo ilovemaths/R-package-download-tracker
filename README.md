@@ -9,7 +9,7 @@ Department of Statistics and Mathematical Sciences, Kwara State University, Nige
 
 Public research software monitoring for the ilovemaths R package portfolio. Personal research software monitoring initiative; not an official university publication.
 
-**CRAN data through:** 2026-12-02 (UTC).  **Public metrics snapshot:** 2026-12-04T14:03:38Z.
+**CRAN data through:** 2026-12-02 (UTC).  **Public metrics snapshot:** 2026-12-04T20:17:25Z.
 
 **Combined recorded CRAN downloads:** 2,878
 
@@ -49,3 +49,10 @@ Public research software monitoring for the ilovemaths R package portfolio. Pers
 Updated daily via GitHub Actions at 05:17 UTC (06:17 WAT), subject to service availability. [Workflow](.github/workflows/update-dashboard.yml).
 
 [Web dashboard](https://ilovemaths.github.io/R-package-download-tracker/)
+
+<!-- wp10-geography-link -->
+## International reach
+
+[Interactive geographical dashboard](https://ilovemaths.github.io/R-package-download-tracker/international-reach.html)
+
+Historical extraction coverage and geolocation completeness are reported separately. Counts are download events, not unique users.
