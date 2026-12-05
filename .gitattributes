@@ -1,2 +1,2 @@
 # Preserve checksum-verified WP11 evidence bytes.
-data/benchmarking/** -text
+data/benchmarking/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
