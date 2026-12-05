@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "reference_cutoff": "2026-12-02",
+  "manifest_files": 14,
+  "registry_md5": "126c0db33ae1bcef49c5654259766b95",
+  "peer_files": 13,
+  "peer_daily_rows": 4693,
+  "target_daily_rows": 15528,
+  "active_target_daily_rows": 262,
+  "peer_window_rows": 144,
+  "benchmark_rows": 270,
+  "field_checks": {
+    "peer fields": 1584,
+    "benchmark fields": 3510
+  },
+  "peer_coverage": [
+    {
+      "peer": "abundant",
+      "from_date": "2013-07-03",
+      "to_date": "2014-08-01",
+      "days": 395,
+      "total": 2737,
+      "zero_days": 10,
+      "first_positive": "2013-07-06"
+    },
+    {
+      "peer": "hierSDR",
+      "from_date": "2021-09-23",
+      "to_date": "2022-10-22",
+      "days": 395,
+      "total": 3912,
+      "zero_days": 7,
+      "first_positive": "2021-09-23"
+    },
+    {
+      "peer": "itdr",
+      "from_date": "2021-07-23",
+      "to_date": "2022-08-21",
+      "days": 395,
+      "total": 4398,
+      "zero_days": 9,
+      "first_positive": "2021-07-23"
+    },
+    {
+      "peer": "LassoSIR",
+      "from_date": "2017-10-27",
+      "to_date": "2018-11-25",
+      "days": 395,
+      "total": 2181,
+      "zero_days": 17,
+      "first_positive": "2017-10-27"
+    },
+    {
+      "peer": "MAVE",
+      "from_date": "2017-01-29",
+      "to_date": "2018-02-27",
+      "days": 395,
+      "total": 3899,
+      "zero_days": 13,
+      "first_positive": "2017-01-29"
+    },
+    {
+      "peer": "orthoDr",
+      "from_date": "2017-09-21",
+      "to_date": "2018-10-20",
+      "days": 395,
+      "total": 2310,
+      "zero_days": 25,
+      "first_positive": "2017-09-21"
+    },
+    {
+      "peer": "OSIRCR",
+      "from_date": "2026-05-28",
+      "to_date": "2026-12-02",
+      "days": 189,
+      "total": 1539,
+      "zero_days": 11,
+      "first_positive": "2026-05-28"
+    },
+    {
+      "peer": "ppmSDR",
+      "from_date": "2026-06-19",
+      "to_date": "2026-12-02",
+      "days": 167,
+      "total": 1594,
+      "zero_days": 4,
+      "first_positive": "2026-06-19"
+    },
+    {
+      "peer": "rSDR",
+      "from_date": "2025-10-28",
+      "to_date": "2026-11-26",
+      "days": 395,
+      "total": 2559,
+      "zero_days": 15,
+      "first_positive": "2025-10-28"
+    },
+    {
+      "peer": "SIRthresholded",
+      "from_date": "2022-08-17",
+      "to_date": "2023-09-15",
+      "days": 395,
+      "total": 2243,
+      "zero_days": 0,
+      "first_positive": "2022-08-17"
+    },
+    {
+      "peer": "sSDR",
+      "from_date": "2015-10-01",
+      "to_date": "2016-10-29",
+      "days": 395,
+      "total": 2174,
+      "zero_days": 19,
+      "first_positive": "2015-10-01"
+    },
+    {
+      "peer": "bigPLScox",
+      "from_date": "2025-11-11",
+      "to_date": "2026-12-02",
+      "days": 387,
+      "total": 3600,
+      "zero_days": 6,
+      "first_positive": "2025-11-12"
+    },
+    {
+      "peer": "Coxmos",
+      "from_date": "2024-03-12",
+      "to_date": "2025-04-10",
+      "days": 395,
+      "total": 3060,
+      "zero_days": 14,
+      "first_positive": "2024-03-12"
+    }
+  ],
+  "limitations": [
+    "Checksums establish consistency with supplied files, not authenticity of original provider responses.",
+    "No external counts retrieved.",
+    "Peer observations are bounded snapshots; newer horizons require additional observations."
+  ]
+}

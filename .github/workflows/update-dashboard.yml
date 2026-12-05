@@ -97,6 +97,12 @@ jobs:
         run: Rscript scripts/update_public_dashboard.R
       - name: Build reconciled international reach dashboard
         run: Rscript scripts/build_geography_dashboard.R
+      - name: Validate benchmarking peer extension
+        run: Rscript tests/test_benchmark_peer_refresh.R
+      - name: Extend elapsed comparator observation windows
+        run: Rscript scripts/refresh_benchmark_peers.R
+      - name: Build comparative research software adoption dashboard
+        run: Rscript scripts/build_benchmark_dashboard.R
       - name: Commit public outputs only
         shell: bash
         run: |
@@ -119,6 +125,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/public-site/assets"
           cp docs/index.html "$RUNNER_TEMP/public-site/"
           cp docs/international-reach.html "$RUNNER_TEMP/public-site/"
+          cp docs/benchmarking.html "$RUNNER_TEMP/public-site/"
           cp docs/assets/monthly_downloads.png docs/assets/cumulative_downloads.png docs/assets/total_downloads.png "$RUNNER_TEMP/public-site/assets/"
           cp docs/assets/kwasu-logo.png "$RUNNER_TEMP/public-site/assets/"
       - uses: actions/upload-pages-artifact@v4

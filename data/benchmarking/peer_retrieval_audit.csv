@@ -1,0 +1,14 @@
+peer,status,from,to,cache_file
+abundant,retrieved,2013-07-03,2014-08-01,abundant.csv
+hierSDR,retrieved,2021-09-23,2022-10-22,hierSDR.csv
+itdr,retrieved,2021-07-23,2022-08-21,itdr.csv
+LassoSIR,retrieved,2017-10-27,2018-11-25,LassoSIR.csv
+MAVE,retrieved,2017-01-29,2018-02-27,MAVE.csv
+orthoDr,retrieved,2017-09-21,2018-10-20,orthoDr.csv
+OSIRCR,retrieved,2026-05-28,2026-12-02,OSIRCR.csv
+ppmSDR,retrieved,2026-06-19,2026-12-02,ppmSDR.csv
+rSDR,retrieved,2025-10-28,2026-11-26,rSDR.csv
+SIRthresholded,retrieved,2022-08-17,2023-09-15,SIRthresholded.csv
+sSDR,retrieved,2015-10-01,2016-10-29,sSDR.csv
+bigPLScox,retrieved,2025-11-11,2026-12-02,bigPLScox.csv
+Coxmos,retrieved,2024-03-12,2025-04-10,Coxmos.csv

@@ -1,0 +1,2 @@
+# Preserve checksum-verified WP11 evidence bytes.
+data/benchmarking/** -text
