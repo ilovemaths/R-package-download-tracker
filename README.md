@@ -63,3 +63,10 @@ Historical extraction coverage and geolocation completeness are reported separat
 [Age-matched benchmarking dashboard](https://ilovemaths.github.io/R-package-download-tracker/benchmarking.html)
 
 Frozen methodological peer cohorts; descriptive download-event comparisons, not scientific quality rankings.
+
+<!-- wp12-scholarly-link -->
+## Scholarly and software ecosystem impact
+
+[Scholarly impact dashboard](https://ilovemaths.github.io/R-package-download-tracker/scholarly-impact.html)
+
+Verified DOI registry, bounded scholarly discovery, CRAN dependencies and public contributor evidence.

@@ -1,0 +1,4 @@
+package,work_key,decision,self_citation_status,application_evidence,review_source,review_reason,software_citation_verified,independent_application_verified
+risdr,doi:10.32614/cran.package.risdr,identity_record_not_external,not_applicable,,WP12 seed identity registry,"Registered package or methodological identity, not external citing work",FALSE,FALSE
+ssurvdr,doi:10.32614/cran.package.ssurvdr,identity_record_not_external,not_applicable,,WP12 seed identity registry,"Registered package or methodological identity, not external citing work",FALSE,FALSE
+spfcICOMP,doi:10.32614/cran.package.spfcicomp,identity_record_not_external,not_applicable,,WP12 seed identity registry,"Registered package or methodological identity, not external citing work",FALSE,FALSE

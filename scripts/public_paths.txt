@@ -70,3 +70,14 @@ data/benchmarking/peer_data/bigPLScox.csv
 data/benchmarking/peer_data/Coxmos.csv
 docs/benchmarking.html
 .gitattributes
+scripts/scholarly/common.R
+scripts/scholarly/cran_graph.R
+scripts/scholarly/template.html
+scripts/build_scholarly_dashboard.R
+scripts/refresh_scholarly_impact.R
+tests/test_scholarly_impact.R
+data/scholarly/baseline.json
+data/scholarly/current.json
+data/scholarly/review_decisions.csv
+data/scholarly/refresh_state.json
+docs/scholarly-impact.html
