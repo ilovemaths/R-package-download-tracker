@@ -97,3 +97,17 @@ data/scientific/WP13A_pilot.R
 data/scientific/WP13A_prediction_replay.R
 docs/scientific-usefulness.html
 scripts/link_scientific_dashboard.R
+scripts/reporting/build_reports.py
+scripts/reporting/reference.docx
+scripts/reporting/README.md
+tests/test_reporting.py
+docs/reports/index.html
+docs/reports/source_manifest.json
+docs/reports/academic.html
+docs/reports/academic.docx
+docs/reports/portfolio.html
+docs/reports/portfolio.docx
+docs/reports/institutional.html
+docs/reports/institutional.docx
+docs/reports/annual.html
+docs/reports/annual.docx
