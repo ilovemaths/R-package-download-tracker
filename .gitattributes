@@ -2,3 +2,7 @@
 data/benchmarking/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 # Canonical LF for scholarly aggregate snapshots.
 data/scholarly/** text eol=lf
+# Frozen WP13 evidence and static dashboard: preserve LF bytes.
+data/scientific/** text eol=lf
+docs/scientific-usefulness.html text eol=lf
+scripts/link_scientific_dashboard.R text eol=lf

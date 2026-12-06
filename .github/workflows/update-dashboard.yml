@@ -120,6 +120,8 @@ jobs:
         run: Rscript scripts/refresh_scholarly_impact.R
       - name: Build scholarly impact dashboard
         run: Rscript scripts/build_scholarly_dashboard.R
+      - name: Validate and link frozen scientific evidence
+        run: Rscript scripts/link_scientific_dashboard.R
       - name: Commit public outputs only
         shell: bash
         run: |
@@ -144,6 +146,7 @@ jobs:
           cp docs/international-reach.html "$RUNNER_TEMP/public-site/"
           cp docs/benchmarking.html "$RUNNER_TEMP/public-site/"
           cp docs/scholarly-impact.html "$RUNNER_TEMP/public-site/"
+          cp docs/scientific-usefulness.html "$RUNNER_TEMP/public-site/"
           cp docs/assets/monthly_downloads.png docs/assets/cumulative_downloads.png docs/assets/total_downloads.png "$RUNNER_TEMP/public-site/assets/"
           cp docs/assets/kwasu-logo.png "$RUNNER_TEMP/public-site/assets/"
       - uses: actions/upload-pages-artifact@v4
