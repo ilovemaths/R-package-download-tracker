@@ -1,0 +1,19 @@
+{
+  "preview_fixture": false,
+  "cran_cutoff": "2026-12-04",
+  "scholarly_snapshot": "2026-12-06T16:48:10Z",
+  "peer_cache_cutoff": "2026-12-04",
+  "scientific_snapshot": "2026-12-06",
+  "source_sha256": {
+    "data/public/portfolio_summary.csv": "1bbc4ce60e922e92175a5a6d62e186b4de67d7b4bce33d543b4658d28628f40d",
+    "data/cran/monthly_downloads.csv": "9ac5dd15e07f1a549980b34f48f1902c3dcc9eca2d7e0354ba05cfe4a737e34c",
+    "data/cran/annual_downloads.csv": "94701b183550676a9f0f08bc74fb8d4eccfacc9170c51d2fcfbce9c6856ae99b",
+    "docs/international-reach.html": "523daf1fb6484c2fd827c5a8a9ecf5c10d97f685e99fdae650b1262c95b9462c",
+    "docs/benchmarking.html": "08015fe60b145d9c061dfcdd18e1bbcc5f1d7794a55207b0931ae7168e816728",
+    "docs/scholarly-impact.html": "cfcc2c163659fb799b6748c651622250a825ed6892317594597b4d168289d113",
+    "data/scientific/manifest.csv": "13a5ad095c6b33b20c4e4495088344b692a1febf105514d0349c0d651883f089",
+    "data/scientific/provenance.json": "e52bcdcbe70beaf8db86abda1180a943c6c66c430b6c19e6bd980d4a41a13078",
+    "data/scientific/pilot_results.csv": "6b735ca6248ca044d421c5643fef33f7f2ff5da9af398812925d16b6d925db1a",
+    "data/scientific/metric_reconciliation.csv": "e372131951b354200484f2a9e0e7f24d8e79afa85e0baa31903b86742f7612c4"
+  }
+}

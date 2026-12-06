@@ -9,7 +9,7 @@ Department of Statistics and Mathematical Sciences, Kwara State University, Nige
 
 Public research software monitoring for the ilovemaths R package portfolio. Personal research software monitoring initiative; not an official university publication.
 
-**CRAN data through:** 2026-12-04 (UTC).  **Public metrics snapshot:** 2026-12-06T18:50:36Z.
+**CRAN data through:** 2026-12-04 (UTC).  **Public metrics snapshot:** 2026-12-06T20:17:45Z.
 
 **Combined recorded CRAN downloads:** 2,944
 
@@ -77,3 +77,10 @@ Verified DOI registry, bounded scholarly discovery, CRAN dependencies and public
 [Scientific usefulness dashboard](https://ilovemaths.github.io/R-package-download-tracker/scientific-usefulness.html)
 
 Frozen developer-led engineering pilot, independent metric reconciliation and explicit scope limitations.
+
+<!-- wp14-report-link -->
+## Academic and institutional impact reports
+
+[Reporting centre](https://ilovemaths.github.io/R-package-download-tracker/reports/index.html)
+
+Four report profiles from a common reconciled snapshot.
