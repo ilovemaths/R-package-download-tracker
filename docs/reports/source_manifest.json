@@ -5,10 +5,10 @@
   "peer_cache_cutoff": "2026-12-08",
   "scientific_snapshot": "2026-12-06",
   "source_sha256": {
-    "data/public/portfolio_summary.csv": "1e8738efb4c7d3c26f3776cf3516f14f61d62bc4bf9904dfd171394bc34e1bc6",
+    "data/public/portfolio_summary.csv": "a6bbdea7a4c5f4734245594a0a4ea2e13b7ef3842b6941beaabe6ffe1243e65f",
     "data/cran/monthly_downloads.csv": "63a6fc25ef92a5813041c398564679a952386badb7f1ea083bab85839b7e2a9e",
     "data/cran/annual_downloads.csv": "9f632f3e2d36a35427568e4acff0d9eb7f7ffc22f9cf4587194d420f9e62623b",
-    "docs/international-reach.html": "3f83c23ca6e63793b27626671b23f7b9bac8e9b46de6f72653229940d51a944b",
+    "docs/international-reach.html": "0f45af10a569ad08bcd7a87c6b6e0ce07ced5d26aa20cab946453f593ea2dedb",
     "docs/benchmarking.html": "8b1595cdbe73ac8841aae6da3624c11c28f1edc3cbcaac1b6243ea3c26026e93",
     "docs/scholarly-impact.html": "cfcc2c163659fb799b6748c651622250a825ed6892317594597b4d168289d113",
     "data/scientific/manifest.csv": "13a5ad095c6b33b20c4e4495088344b692a1febf105514d0349c0d651883f089",
