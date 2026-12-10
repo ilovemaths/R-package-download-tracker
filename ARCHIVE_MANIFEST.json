@@ -1,0 +1,447 @@
+{
+  "source_commit": "ce70991066d5518527ba0917e8d1465768f9f144",
+  "status": "prepared-for-publication",
+  "original_source_files": 34,
+  "original_evidence_files": 10,
+  "frozen_scientific_files_verified": 14,
+  "scientific_procedures": 156,
+  "scientific_metric_checks": 444,
+  "excluded_source_paths": [
+    ".gitattributes",
+    ".gitignore",
+    "R-package-download-tracker.Rproj",
+    "README.md",
+    "RELEASE_CHECKLIST.md",
+    "RIGHTS_AND_ATTRIBUTION.md",
+    "data/benchmarking/daily_reconciliation.json",
+    "data/benchmarking/frozen_peer_registry.csv",
+    "data/benchmarking/peer_data/Coxmos.csv",
+    "data/benchmarking/peer_data/LassoSIR.csv",
+    "data/benchmarking/peer_data/MAVE.csv",
+    "data/benchmarking/peer_data/OSIRCR.csv",
+    "data/benchmarking/peer_data/SIRthresholded.csv",
+    "data/benchmarking/peer_data/abundant.csv",
+    "data/benchmarking/peer_data/bigPLScox.csv",
+    "data/benchmarking/peer_data/hierSDR.csv",
+    "data/benchmarking/peer_data/itdr.csv",
+    "data/benchmarking/peer_data/orthoDr.csv",
+    "data/benchmarking/peer_data/peer_checksums.csv",
+    "data/benchmarking/peer_data/ppmSDR.csv",
+    "data/benchmarking/peer_data/rSDR.csv",
+    "data/benchmarking/peer_data/sSDR.csv",
+    "data/benchmarking/peer_registry_md5.txt",
+    "data/benchmarking/peer_retrieval_audit.csv",
+    "data/coverage/coverage_baseline_20261203.csv",
+    "data/cran/annual_downloads.csv",
+    "data/cran/daily_downloads.csv",
+    "data/cran/daily_downloads_full.csv",
+    "data/cran/monthly_downloads.csv",
+    "data/geography/daily_country_downloads.csv",
+    "data/public/github_codecov_snapshots.csv",
+    "data/public/portfolio_summary.csv",
+    "data/scholarly/baseline.json",
+    "data/scholarly/current.json",
+    "data/scholarly/refresh_state.json",
+    "data/scholarly/review_decisions.csv",
+    "data/summary/cran_download_summary.csv",
+    "docs/assets/cumulative_downloads.png",
+    "docs/assets/kwasu-logo.png",
+    "docs/assets/monthly_downloads.png",
+    "docs/assets/total_downloads.png",
+    "docs/benchmarking.html",
+    "docs/index.html",
+    "docs/international-reach.html",
+    "docs/reports/academic.docx",
+    "docs/reports/academic.html",
+    "docs/reports/annual.docx",
+    "docs/reports/annual.html",
+    "docs/reports/index.html",
+    "docs/reports/institutional.docx",
+    "docs/reports/institutional.html",
+    "docs/reports/portfolio.docx",
+    "docs/reports/portfolio.html",
+    "docs/reports/source_manifest.json",
+    "docs/scholarly-impact.html",
+    "docs/scientific-usefulness.html",
+    "figures/annual_downloads.pdf",
+    "figures/annual_downloads.png",
+    "figures/cumulative_downloads.pdf",
+    "figures/cumulative_downloads.png",
+    "figures/daily_downloads.pdf",
+    "figures/daily_downloads.png",
+    "figures/monthly_downloads.pdf",
+    "figures/monthly_downloads.png",
+    "figures/recent_30_day_downloads.pdf",
+    "figures/recent_30_day_downloads.png",
+    "figures/total_downloads.pdf",
+    "figures/total_downloads.png",
+    "reports/cran_aggregation_audit.csv",
+    "reports/cran_coverage_audit.csv",
+    "reports/cran_data_provenance.csv",
+    "scripts/geography_template.html",
+    "scripts/public_paths.txt",
+    "scripts/reporting/reference.docx"
+  ],
+  "files": [
+    {
+      "path": ".github/workflows/update-dashboard.yml",
+      "bytes": 6777,
+      "sha256": "9e8c8f20c16750186707bb298b2eb4d650c8d731b0e675326777732de9155d95",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": ".github/workflows/update-geography.yml",
+      "bytes": 2140,
+      "sha256": "44a956fbe7a9c8f83b18077a78ed4c391f15cd3924bdc0afc64a04ec6ddfe9f0",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 846,
+      "sha256": "1cc3cd49f3f1e361eeda0f7763761b78f5aaa02471ed3042d1fc7801b5bf3f08",
+      "origin": "release documentation/metadata",
+      "license": "MIT"
+    },
+    {
+      "path": "CITATION.cff",
+      "bytes": 1213,
+      "sha256": "109c429cd8759597a3e3998f7028c8b2341fbaa074cd88d207280801f7b2a264",
+      "origin": "release documentation/metadata",
+      "license": "MIT"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1078,
+      "sha256": "82613e6a4339744298d6ae7352a022fcec08dc5f41ff0aea220c198c848deed7",
+      "origin": "release documentation/metadata",
+      "license": "license-text"
+    },
+    {
+      "path": "LICENSE_SCOPE.md",
+      "bytes": 1462,
+      "sha256": "7b3729500e57e1b01975fb82ab99a61ca1574dcb272c8eda56248770d62016ae",
+      "origin": "release documentation/metadata",
+      "license": "MIT"
+    },
+    {
+      "path": "OBSERVATORY.md",
+      "bytes": 6740,
+      "sha256": "09afc1a2a4a3b77fead795b9e4b852103d138a96cdc95c1a133917eed283b047",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2671,
+      "sha256": "987ca13ab2effdbec8bbc29537be654035042975bac9ebb24d72e398396be5a8",
+      "origin": "release documentation/metadata",
+      "license": "MIT"
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "bytes": 1868,
+      "sha256": "8f473513721b9cc75a6bb8fa1a01301e9264cd73e8f16af8c6f97a079840c731",
+      "origin": "release documentation/metadata",
+      "license": "MIT"
+    },
+    {
+      "path": "REPRODUCIBILITY.md",
+      "bytes": 5139,
+      "sha256": "3a18b5e2846e04a688ac9e3741dc950ec25316e667be4e78b23bcb983f799eeb",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 1923,
+      "sha256": "db05c99b2e66dc99f219f744932098f01e6f3d077d209cb72150915e1543688e",
+      "origin": "release documentation/metadata",
+      "license": "MIT"
+    },
+    {
+      "path": "config/packages.csv",
+      "bytes": 206,
+      "sha256": "c308d19a1e0acab7c175bd113e7b7d4d1ff47ce2d5bd91a53267edfa421ec43a",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "data/scientific/PROTOCOL.md",
+      "bytes": 5843,
+      "sha256": "0e1f1e2fd0236e34249f03081705710173abbf526d0831e451eae7ed798a2f52",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "data/scientific/WP13A_pilot.R",
+      "bytes": 12823,
+      "sha256": "1dcd6e4dcea1743b6f2be737be4a4324386d6c93f27d33b2f442d201d576d0a5",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "data/scientific/WP13A_prediction_replay.R",
+      "bytes": 5893,
+      "sha256": "d498dc5c2a66ff966fc1346e4a2d2660c278c5d24f57dde0137da88aae0dcf85",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "data/scientific/audit_replay.py",
+      "bytes": 5092,
+      "sha256": "4581e65dd29b9af8cf27f08f94d8bb50e89634f113edbeffd021ae59d213fd65",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "data/scientific/cohort_audit.csv",
+      "bytes": 446,
+      "sha256": "ffbd80d6b26319da4b452191265b1306a5509ac63f71ebf6e7a6490ba0553c74",
+      "origin": "exact committed blob",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "data/scientific/direction_metrics.csv",
+      "bytes": 11704,
+      "sha256": "5a40d44b9863b1a3243b00974376d418961880ccc03f3259a54f3d05dbb53ce9",
+      "origin": "exact committed blob",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "data/scientific/manifest.csv",
+      "bytes": 962,
+      "sha256": "13a5ad095c6b33b20c4e4495088344b692a1febf105514d0349c0d651883f089",
+      "origin": "exact committed blob",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "data/scientific/method_summary.csv",
+      "bytes": 12915,
+      "sha256": "054cbf1d996ddf332ab203e6585f94c0fe2d21182e09b453037477c4d5ec0228",
+      "origin": "exact committed blob",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "data/scientific/metric_reconciliation.csv",
+      "bytes": 312,
+      "sha256": "e372131951b354200484f2a9e0e7f24d8e79afa85e0baa31903b86742f7612c4",
+      "origin": "exact committed blob",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "data/scientific/package_versions.csv",
+      "bytes": 189,
+      "sha256": "a799963d4ea77e7d8090db7d3d617f1f6018efcbc84d2e9132a047c92b658536",
+      "origin": "exact committed blob",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "data/scientific/partition_metrics.csv",
+      "bytes": 47061,
+      "sha256": "cca1c8677bf428021fe322106bf0f2b2f0d5dc4c68fe4420dfac2f5dedd90d7c",
+      "origin": "exact committed blob",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "data/scientific/pilot_results.csv",
+      "bytes": 23023,
+      "sha256": "6b735ca6248ca044d421c5643fef33f7f2ff5da9af398812925d16b6d925db1a",
+      "origin": "exact committed blob",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "data/scientific/provenance.json",
+      "bytes": 739,
+      "sha256": "e52bcdcbe70beaf8db86abda1180a943c6c66c430b6c19e6bd980d4a41a13078",
+      "origin": "exact committed blob",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "data/scientific/scenario_registry.csv",
+      "bytes": 63,
+      "sha256": "405c882b55b004e38b18dae9acbb55fe10cdb381c4f2958948da30a3687f1257",
+      "origin": "exact committed blob",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "scripts/benchmarking/WP11_benchmark_offline.R",
+      "bytes": 13789,
+      "sha256": "69a634258ad3fa32764ccf6eeeba8f691857de707d652c74ece29c7f0731c108",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/benchmarking/benchmark_template.html",
+      "bytes": 21361,
+      "sha256": "d4833ca93723c26718207713fb8444ded27efe6189afd0e4b8a2bcd8ee002f29",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/brand_dashboard.R",
+      "bytes": 4540,
+      "sha256": "174e69088e88a2e840b94737521062b3f79171af5e21aa98a463a8c6d376a3a9",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/build_benchmark_dashboard.R",
+      "bytes": 5266,
+      "sha256": "bc89cb3c013794f68aabf508f5278ba12c5b5178aaf0eb8d50e8f401aa49a412",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/build_geography_dashboard.R",
+      "bytes": 2911,
+      "sha256": "eb939b0842f20c801d2a13916f073a8366c98ad697c58c32665485cde255fe71",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/build_scholarly_dashboard.R",
+      "bytes": 2290,
+      "sha256": "c7a8beee7e291db6ba10d989aafce0ccafbda9d5eb097be8281dc67d38429f38",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/collect_geography.R",
+      "bytes": 11113,
+      "sha256": "d7914f347dccee1f0e7a0a917d1882922447e1b18640e31bb0dc7352f1f6dae2",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/geography_analysis.R",
+      "bytes": 13980,
+      "sha256": "38cd318a2da5ae9a2ec8772a9df02cb172f5e1e7a0aed45d4dca03aec01fc2dd",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/geography_render.R",
+      "bytes": 4252,
+      "sha256": "ab019ec74d15023a4029871df312944530424561509a77daf90f5687ffa08371",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/link_scientific_dashboard.R",
+      "bytes": 2242,
+      "sha256": "51395cd3798b7e337cb96a1e406906cfadb8b4a23f9aeb039f3d0117a143feba",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/refresh_benchmark_peers.R",
+      "bytes": 4785,
+      "sha256": "1211bf08f0cec4a8ca2b0dba7ef22754a2ab98f9d3e36d090f678319fd1a78e2",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/refresh_cran.R",
+      "bytes": 4095,
+      "sha256": "16dd37b2556e69cfe92787c88bd90a551f87a7c20cf5d03f624598c037be873c",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/refresh_scholarly_impact.R",
+      "bytes": 9397,
+      "sha256": "b27127837e659cad018d329e828948d6813e4a5b436b3f670a6816b37f7ee887",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/release/audit_release.py",
+      "bytes": 8819,
+      "sha256": "1c149d0c32680c6cf918e4688a47508c048bb94fb9959396992695c972d37f42",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/reporting/README.md",
+      "bytes": 2321,
+      "sha256": "f651902a6d397cd69510e83a285c749099d987a2b75123e6bc5c080969fc1f32",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/reporting/build_reports.py",
+      "bytes": 26195,
+      "sha256": "adc16cb3cd178e50d175a9231cc93612a2abbb1e4e1cc700873030a760eecde4",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/scholarly/common.R",
+      "bytes": 4217,
+      "sha256": "baa9ec77755dec046d711d7d095460c6c131e1a19e2904cd65dc7f04385eabb1",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/scholarly/cran_graph.R",
+      "bytes": 13574,
+      "sha256": "b0839b023554ad89128d3df61fc47eb0672abf3786282f7559d7bde4ebed38b2",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/scholarly/template.html",
+      "bytes": 17434,
+      "sha256": "7707600fdb9ff12b86358bd34b317a54b7908a83767dcfc11af8bb3e783f9138",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/track_cran_downloads.R",
+      "bytes": 14136,
+      "sha256": "61856d2842167a6e7318b5d392df0d04a2280c335b18dc53b74215712b725c3f",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/update_public_dashboard.R",
+      "bytes": 10596,
+      "sha256": "2ddb3c86cac1e787793779826d660d6bf091b2f488d5c104c107e82ea54a7890",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "tests/test_benchmark_peer_refresh.R",
+      "bytes": 3581,
+      "sha256": "99199eae826ef63bc8952db2352c42d910a122ae07e9a030728a263aa63ee3a3",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "tests/test_incremental_cran.R",
+      "bytes": 1196,
+      "sha256": "d170f91f84a493e869f9ec42a9f3a56d3375facb43fa40f8eef5b0fc9c2902ea",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "tests/test_reporting.py",
+      "bytes": 2526,
+      "sha256": "5b88fdd63f6837aa79a51c4278efc42da830ac62cce7f9754793186bbb291c88",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    },
+    {
+      "path": "tests/test_scholarly_impact.R",
+      "bytes": 5119,
+      "sha256": "600e727806230d2158896a6ee2d1b101d0e8f992fe57da0acafdcb8c267cb559",
+      "origin": "exact committed blob",
+      "license": "MIT"
+    }
+  ],
+  "limitations": "No full operational rebuild; see README and third-party notices. Original frozen manifest references omitted HTML. Manifest excludes its own hash; ZIP SHA-256 recorded separately. Publication date and DOI not yet assigned.",
+  "version": "1.0.0",
+  "prior_candidate_sha256": "8b1210d2e64294988dacffbb3aed4e6b80369a29558842bf19e197a3b8fabe4a"
+}

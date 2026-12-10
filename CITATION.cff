@@ -1,0 +1,22 @@
+cff-version: "1.2.0"
+message: "Please cite version 1.0.0 and its verified archival identifier when available; record the source commit and evidence cutoff. Software is MIT; original simulation evidence is CC BY 4.0 as specified in LICENSE_SCOPE.md."
+title: "Research Software Adoption and Impact Observatory"
+type: software
+authors:
+  - family-names: Olorede
+    given-names: Kabir Opeyemi
+    affiliation: Kwara State University
+    orcid: "https://orcid.org/0000-0001-5065-6516"
+repository-code: "https://github.com/ilovemaths/R-package-download-tracker"
+url: "https://ilovemaths.github.io/R-package-download-tracker/"
+abstract: "A research software monitoring and reporting system integrating recorded CRAN mirror downloads, reconciled geographical evidence, age-adjusted comparative adoption, bounded scholarly and software ecosystem indicators, and frozen scientific evaluation evidence. The system generates validated dashboards and professional HTML and Word reports with source-specific dates and explicit methodological limitations."
+keywords:
+  - research software
+  - software adoption
+  - CRAN downloads
+  - research impact
+  - reproducibility
+  - statistical computing
+
+version: "1.0.0"
+license: MIT

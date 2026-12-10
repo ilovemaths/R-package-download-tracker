@@ -1,0 +1,9 @@
+# Third-party notices and withheld materials
+
+- CRAN and Posit mirror observations; R-hub cranlogs client/service: https://r-hub.github.io/cranlogs/ and https://github.com/r-hub/cranlogs.app . A client-code licence is not an underlying log-data licence. All mirror/peer/provider observations are withheld; original code may contain public endpoint URLs.
+- Natural Earth map data: https://www.naturalearthdata.com/about/terms-of-use/ . Public-domain source; exact embedded fixture version not authenticated. Map template and rendered map withheld from this distribution.
+- KWASU identity: https://www.kwasu.edu.ng/ . Institutional affiliation is factual; crest and copies in binaries/rendered HTML withheld pending permission. Textual references and template placeholders remain, not permission to reproduce marks.
+- Crossref: https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/ . Provider metadata snapshots withheld; cite original works when using bibliographic metadata.
+- GitHub and Codecov: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service and https://about.codecov.io/terms/ . Public provider snapshots and contributor metadata withheld. No privileged traffic or raw logs distributed.
+- R/Python dependencies and risdr, spfcICOMP, ssurvdr are separate software governed by their own licences. No package code, tarballs or installed dependency binaries are bundled. Exact installed dependency/licence inventory is still a release validation item. Methodological references in the scientific protocol remain citations, not re-licensed publications.
+- The source archive is limited to explicitly enumerated original material; rights-holder review of source authorship and copied snippets is still required before permanent release. Automated text screening cannot establish legal ownership or guarantee absence of every possible credential.

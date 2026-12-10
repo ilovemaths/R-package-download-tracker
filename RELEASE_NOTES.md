@@ -1,0 +1,9 @@
+# Release notes: v1.0.0
+
+Research Software Adoption and Impact Observatory is a personal research software initiative by Kabir Opeyemi Olorede, Kwara State University, Nigeria. It integrates CRAN mirror download monitoring, geographical reconciliation, age-adjusted peer comparison, bounded scholarly discovery, exploratory statistical evaluation and academic/institutional reporting. This version is a curated source-and-original-evidence distribution, not a self-contained executable copy of the live service.
+
+The originating operational Git commit is `ce70991066d5518527ba0917e8d1465768f9f144`. Its archived source snapshot covers CRAN observations through 7 December 2026; scholarly and scientific evidence has its own dates. The archived scientific evidence contains 156 successful procedures and 444 numerical comparisons, with the original aggregate inputs preserved. No claims of universal statistical superiority, unique users, worldwide downloads or independently verified institutional adoption are made.
+
+Original source code and technical documentation are MIT; original scientific simulation evidence is CC BY 4.0. See LICENSE_SCOPE.md and ARCHIVE_MANIFEST.json for file-level assignments. Institutional crest assets, binary report template, embedded map template, provider snapshots and rendered outputs are intentionally withheld. The included reference workflows and scripts retain original input requirements and must not be executed as publication workflows from this distribution. Exact dependency build provenance and observation-level replay inputs are not fully archived. The live service continues updating independently at https://ilovemaths.github.io/R-package-download-tracker/.
+
+The version-specific DOI and actual publication date will be recorded by the archival platform. No DOI or publication date is asserted here before publication.

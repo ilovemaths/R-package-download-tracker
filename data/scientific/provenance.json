@@ -1,0 +1,14 @@
+{
+  "snapshot_date": "2026-12-06",
+  "status": "exploratory developer-led pilot",
+  "original_archive_md5": "c358a92c8f734b88840833a353901b12",
+  "replay_archive_md5": "34bf3424695e8ad670676fbd554461b1",
+  "original_pilot_source_md5": "3cd1643dfe777aa63118fa0a67d7b03c",
+  "audit_archive_md5": "306491300775519b5891cf97302b3c05",
+  "source_build_authentication": "Installed version numbers and exported APIs verified; exact source commits not authenticated.",
+  "prediction_records": 81120,
+  "direction_records": 156,
+  "metric_comparisons": 444,
+  "metric_tolerance": 1e-07,
+  "scope": "Raw simulated observation-level inputs retained in local review archives, not published. No new empirical fits or external scientific comparisons."
+}

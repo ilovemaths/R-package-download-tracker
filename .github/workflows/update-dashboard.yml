@@ -1,0 +1,183 @@
+name: Update public research software dashboard
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+    inputs:
+      scholarly_refresh:
+        description: Force scholarly metadata refresh
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: public-dashboard
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v7
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: Install Linux system dependencies
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config \
+            libcurl4-openssl-dev \
+            libssl-dev \
+            libxml2-dev
+          pkg-config --modversion libcurl
+          pkg-config --modversion openssl
+          pkg-config --modversion libxml-2.0
+
+      - name: Install and verify R dependencies
+        shell: Rscript {0}
+        run: |
+          required <- c(
+            'cranlogs',
+            'dplyr',
+            'ggplot2',
+            'scales',
+            'httr2',
+            'xml2',
+            'curl',
+            'openssl',
+            'httr',
+            'jsonlite',
+            'tibble',
+            'countrycode'
+          )
+
+          missing <- required[!vapply(
+            required,
+            requireNamespace,
+            quietly = TRUE,
+            FUN.VALUE = logical(1)
+          )]
+
+          if (length(missing) > 0L) {
+            install.packages(
+              missing,
+              repos = 'https://cloud.r-project.org',
+              dependencies = NA
+            )
+          }
+
+          available <- vapply(
+            required,
+            requireNamespace,
+            quietly = TRUE,
+            FUN.VALUE = logical(1)
+          )
+
+          print(data.frame(
+            package = required,
+            available = unname(available)
+          ))
+
+          if (!all(available)) {
+            stop(
+              paste(
+                'Missing R dependencies:',
+                paste(required[!available], collapse = ', ')
+              ),
+              call. = FALSE
+            )
+          }
+
+          cat('R DEPENDENCY VALIDATION: PASS\n')
+          print(sessionInfo())
+
+      - name: Validate incremental retrieval
+        run: Rscript tests/test_incremental_cran.R
+      - name: Refresh public dashboard
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: Rscript scripts/update_public_dashboard.R
+      - name: Build reconciled international reach dashboard
+        run: Rscript scripts/build_geography_dashboard.R
+      - name: Validate benchmarking peer extension
+        run: Rscript tests/test_benchmark_peer_refresh.R
+      - name: Extend elapsed comparator observation windows
+        run: Rscript scripts/refresh_benchmark_peers.R
+      - name: Build comparative research software adoption dashboard
+        run: Rscript scripts/build_benchmark_dashboard.R
+      - name: Validate scholarly impact baseline
+        run: Rscript tests/test_scholarly_impact.R
+      - name: Refresh scholarly impact when weekly gate is due
+        timeout-minutes: 15
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CROSSREF_MAILTO: ${{ vars.CROSSREF_MAILTO }}
+          WP12_FORCE: ${{ inputs.scholarly_refresh || false }}
+        run: Rscript scripts/refresh_scholarly_impact.R
+      - name: Build scholarly impact dashboard
+        run: Rscript scripts/build_scholarly_dashboard.R
+      - name: Validate and link frozen scientific evidence
+        run: Rscript scripts/link_scientific_dashboard.R
+      - name: Validate unified reporting engine
+        run: python3 -B tests/test_reporting.py .
+      - name: Build academic and institutional reports
+        run: python3 -B scripts/reporting/build_reports.py --publish
+      - name: Commit public outputs only
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git ls-files | LC_ALL=C sort > "$RUNNER_TEMP/tracked-files.txt"
+          LC_ALL=C sort scripts/public_paths.txt > "$RUNNER_TEMP/public-files.txt"
+          if [ -n "$(comm -23 "$RUNNER_TEMP/tracked-files.txt" "$RUNNER_TEMP/public-files.txt")" ]; then
+            echo 'Unexpected tracked files; refusing to publish.' >&2
+            exit 1
+          fi
+          git add --pathspec-from-file=scripts/public_paths.txt
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh public research software metrics'
+            git push origin HEAD:main
+          fi
+      - name: Prepare allowlisted Pages artifact
+        run: |
+          mkdir -p "$RUNNER_TEMP/public-site/assets"
+          cp docs/index.html "$RUNNER_TEMP/public-site/"
+          cp docs/international-reach.html "$RUNNER_TEMP/public-site/"
+          cp docs/benchmarking.html "$RUNNER_TEMP/public-site/"
+          cp docs/scholarly-impact.html "$RUNNER_TEMP/public-site/"
+          cp docs/scientific-usefulness.html "$RUNNER_TEMP/public-site/"
+          mkdir -p "$RUNNER_TEMP/public-site/reports"
+          cp docs/reports/index.html "$RUNNER_TEMP/public-site/reports/"
+          cp docs/reports/source_manifest.json "$RUNNER_TEMP/public-site/reports/"
+          cp docs/reports/academic.html "$RUNNER_TEMP/public-site/reports/"
+          cp docs/reports/academic.docx "$RUNNER_TEMP/public-site/reports/"
+          cp docs/reports/portfolio.html "$RUNNER_TEMP/public-site/reports/"
+          cp docs/reports/portfolio.docx "$RUNNER_TEMP/public-site/reports/"
+          cp docs/reports/institutional.html "$RUNNER_TEMP/public-site/reports/"
+          cp docs/reports/institutional.docx "$RUNNER_TEMP/public-site/reports/"
+          cp docs/reports/annual.html "$RUNNER_TEMP/public-site/reports/"
+          cp docs/reports/annual.docx "$RUNNER_TEMP/public-site/reports/"
+          cp docs/assets/monthly_downloads.png docs/assets/cumulative_downloads.png docs/assets/total_downloads.png "$RUNNER_TEMP/public-site/assets/"
+          cp docs/assets/kwasu-logo.png "$RUNNER_TEMP/public-site/assets/"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/public-site
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4

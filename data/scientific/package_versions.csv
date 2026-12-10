@@ -1,0 +1,5 @@
+package,installed,expected,present,api_ok,version_ok
+risdr,0.4.0,0.4.0,True,True,True
+spfcICOMP,0.1.0,0.1.0,True,True,True
+ssurvdr,0.1.0,0.1.0,True,True,True
+survival,3.8.6,,True,True,True
