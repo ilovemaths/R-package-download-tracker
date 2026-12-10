@@ -111,3 +111,9 @@ docs/reports/institutional.html
 docs/reports/institutional.docx
 docs/reports/annual.html
 docs/reports/annual.docx
+CITATION.cff
+OBSERVATORY.md
+RIGHTS_AND_ATTRIBUTION.md
+REPRODUCIBILITY.md
+RELEASE_CHECKLIST.md
+scripts/release/audit_release.py
