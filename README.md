@@ -9,7 +9,7 @@ Department of Statistics and Mathematical Sciences, Kwara State University, Nige
 
 Public research software monitoring for the ilovemaths R package portfolio. Personal research software monitoring initiative; not an official university publication.
 
-**CRAN data through:** 2026-12-08 (UTC).  **Public metrics snapshot:** 2026-12-10T15:33:49Z.
+**CRAN data through:** 2026-12-08 (UTC).  **Public metrics snapshot:** 2026-12-10T15:53:33Z.
 
 **Combined recorded CRAN downloads:** 3,034
 
@@ -84,3 +84,12 @@ Frozen developer-led engineering pilot, independent metric reconciliation and ex
 [Reporting centre](https://ilovemaths.github.io/R-package-download-tracker/reports/index.html)
 
 Four report profiles from a common reconciled snapshot.
+
+<!-- wp15-archive-citation -->
+## Cite the observatory
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25053092.svg)](https://doi.org/10.5281/zenodo.25053092)
+
+Olorede, K. O. (2026). Research Software Adoption and Impact Observatory (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25053092
+
+[All versions](https://doi.org/10.5281/zenodo.25053091). Cite the fixed v1.0.0 source-and-evidence archive; live report evidence has separate cut-offs.
