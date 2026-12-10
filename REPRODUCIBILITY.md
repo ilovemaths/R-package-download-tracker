@@ -50,3 +50,9 @@ gh run list --workflow update-geography.yml --limit 20 --json databaseId,event,s
 ```
 
 A `schedule` event and successful jobs establish actual scheduled executions. A manual dispatch is not proof of scheduled operation. Review the latest geography archive against its current reference, then the published dashboard and report cut-offs separately. Run `gh run view <run-id> --log` for targeted logs. Deliberate synthetic deferred/outage tests are expected when their test suite passes; a live deferred retrieval is a distinct event. No tokens or privileged traffic are to be included in the archive or terminal transcripts.
+
+## Permanent archival citation
+
+Olorede, K. O. (2026). Research Software Adoption and Impact Observatory (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25053092
+
+Concept DOI: https://doi.org/10.5281/zenodo.25053091. Both DataCite records were reported findable with HTTP 200 on 10 December 2026. The curated archive is separate from the live monitoring service: record each live report cut-off and source commit. The MIT/CC BY 4.0 component assignments apply as specified in the archived licence-scope document, not indiscriminately to the live repository. Do not rewrite the release tag, ZIP or frozen scientific evidence.

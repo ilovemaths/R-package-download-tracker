@@ -1,7 +1,10 @@
 cff-version: "1.2.0"
-message: "If you use this software, please cite the exact repository commit or a verified archived release and record the evidence cut-off date."
+message: "Cite the curated archival release v1.0.0 using its version-specific DOI. For live metrics also record the evidence cut-off and operational commit. See archived LICENSE_SCOPE.md for component licences."
 title: "Research Software Adoption and Impact Observatory"
 type: software
+version: "1.0.0"
+date-released: "2026-12-10"
+doi: "10.5281/zenodo.25053092"
 authors:
   - family-names: Olorede
     given-names: Kabir Opeyemi

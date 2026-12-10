@@ -11,6 +11,10 @@ from html.parser import HTMLParser
 PACKAGES = ('risdr', 'spfcICOMP', 'ssurvdr')
 BASE = 'https://ilovemaths.github.io/R-package-download-tracker/'
 REPO = 'https://github.com/ilovemaths/R-package-download-tracker'
+ARCHIVE_DOI = 'https://doi.org/10.5281/zenodo.25053092'
+CONCEPT_DOI = 'https://doi.org/10.5281/zenodo.25053091'
+ARCHIVE_CITATION = 'Olorede, K. O. (2026). Research Software Adoption and Impact Observatory (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25053092'
+ARCHIVE_NOTE = 'Cite the fixed v1.0.0 source-and-evidence archive; live report evidence has separate cut-offs.'
 PROFILES = {'academic':'Academic Impact Statement','portfolio':'Research Software Portfolio Report','institutional':'Institutional Research Impact Report','annual':'Annual Software Adoption Report'}
 PAGES = {'index.html':'Portfolio overview','international-reach.html':'International reach','benchmarking.html':'Comparative adoption','scholarly-impact.html':'Scholarly impact','scientific-usefulness.html':'Scientific usefulness'}
 PAGE_BREAK = {'academic':None, 'portfolio':'Scholarly and ecosystem evidence','institutional':'Scholarly and ecosystem evidence','annual':'Age-matched adoption comparison'}
@@ -86,14 +90,14 @@ def make_reports(d):
     bench=section('Age-matched adoption comparison',table(['Package','First 30 days','Direct peers','Peer median','Percentile'],[[z,num(B[z]['target_total']) if B[z]['target_total'] is not None else 'Immature',num(B[z]['n']),dec(B[z]['median']),dec(B[z]['percentile']) if B[z]['percentile'] is not None else 'Suppressed'] for z in PACKAGES]),para('Primary cohort: direct methodological peers across release eras, release-anchored 30-day windows. Percentiles suppressed for fewer than five usable peers or incomplete cohorts. Purposive cohorts and historical era effects prevent population rankings. Target cutoff '+cutoff+'; latest cached peer date '+d['peer_cutoff']+'.'))
     schol=section('Scholarly and ecosystem evidence',scholarly,para(sch_note))
     capability=section('Research software contributions',para('risdr implements covariance-regularised sufficient dimension reduction for continuous responses, with sparse categorical and right-censored survival workflows. spfcICOMP provides shrinkage principal fitted components for regression and classification. ssurvdr implements survival-informed SAVE, reduced Cox models and post-estimation row-support selection.'),para('Documented application pathways: risdr Environmental Performance Index; spfcICOMP Riboflavin and Golub leukaemia; ssurvdr simulated censored-data worked example. These are existing documentation, not newly audited empirical outcomes.'))
-    sources=section('Evidence and interpretation',para(LIMIT),para('Source: Research Software Adoption and Impact Observatory, '+BASE),para('Repository: '+REPO),para('ORCID: https://orcid.org/0000-0001-5065-6516. '+DISCLAIMER))
+    sources=section('Evidence and interpretation',para(LIMIT),para('Archived software: '+ARCHIVE_CITATION),para('Live source: '+BASE+' | Repository: '+REPO),para('ORCID: https://orcid.org/0000-0001-5065-6516. '+DISCLAIMER))
     # Only observed calendar totals; do not use upstream monthly mean/max fields.
     years=sorted({x['year'] for x in d['annual']}); annual_rows=[[yr,*[num(sum(whole(x['downloads']) for x in d['annual'] if x['year']==yr and x['package']==z)) for z in PACKAGES],num(sum(whole(x['downloads']) for x in d['annual'] if x['year']==yr)), 'Year to date' if yr==y and cutoff[5:]!='12-31' else 'Observed year'] for yr in years]
     months=sorted({x['month'] for x in d['months'] if x['month'][:4]==y}); month_rows=[[mo[:7],*[num(sum(whole(x['downloads']) for x in d['months'] if x['month']==mo and x['package']==z)) for z in PACKAGES],num(sum(whole(x['downloads']) for x in d['months'] if x['month']==mo)), 'Partial calendar month' if mo[:7]==cutoff[:7] and date.fromisoformat(cutoff).day < __import__('calendar').monthrange(int(y),int(mo[5:7]))[1] else 'Observed period'] for mo in months]
     calendar=section('Calendar-year and monthly download totals',table(['Year',*PACKAGES,'Portfolio','Period'],annual_rows),table(['Month',*PACKAGES,'Portfolio','Period'],month_rows),para('Months before first observed positive counts are shown as zero only in the calendar aggregate; partial launch months are not directly comparable with full months. Current year is incomplete unless the cutoff is 31 December. No extrapolation to year end.'))
     regional=section('Package-level geographical coverage',table(['Package','Processed events','Known events','Countries/territories','Nigeria events'],[[z,num(d['geo'][z]['processed_downloads']),num(d['geo'][z]['known_downloads']),num(d['geo'][z]['countries_territories']),num(d['geo'][z]['nigeria_downloads'])] for z in PACKAGES]),para('Countries are not additive across packages; the portfolio count is the union. No institutional affiliation is inferred from IP-derived country codes.'))
     doi=section('Registered CRAN software identifiers',*[para(z+': https://doi.org/'+next(x['doi'] for x in d['identities'] if x['package']==z and x['role']=='cran_package')) for z in PACKAGES])
-    academic_sources=section('Evidence and interpretation',para(LIMIT),para('Sources: '+BASE+' | ORCID: https://orcid.org/0000-0001-5065-6516.'),para(DISCLAIMER))
+    academic_sources=section('Evidence and interpretation',para(LIMIT),para('Archive v1.0.0: '+ARCHIVE_DOI+' | Live source: '+BASE),para(DISCLAIMER))
     academic_sci=section('Scientific evidence',para(f"Frozen snapshot {d['sci']['snapshot_date']}: 156 successful original executions; 444 independently recalculated metrics within 10⁻⁷. Only two Gaussian regimes and three replications each; weak high-dimensional generalisation, calibration and survival support recovery. Recalculation is not independent refitting; no general superiority established."))
     return {'academic':[adoption,geography,schol,academic_sci,academic_sources], 'portfolio':[capability,adoption,bench,schol,doi,sci,sources], 'institutional':[adoption,geography,regional,schol,sci,sources], 'annual':[calendar,adoption,bench,geography,sources]}
 
@@ -101,7 +105,7 @@ CSS='''*{box-sizing:border-box}body{margin:0;background:#f2f6f3;color:#19362b;fo
 def render_html(profile,sections,d,logo):
     e=html.escape; title=PROFILES[profile]; head=f'<header><img src="{logo}" alt="KWASU crest"><div><small>KWARA STATE UNIVERSITY · DEPARTMENT OF STATISTICS AND MATHEMATICAL SCIENCES</small><h1>{e(title)}</h1><p>Research Software Adoption and Impact Observatory · Kabir Opeyemi Olorede</p><small>CRAN evidence through {d["cutoff"]}</small></div></header>'
     if d.get('preview_fixture'): head += '<p class="muted">Preview: reconstructed fixture from inspected repository values; local production validation pending.</p>'
-    nav=f'<nav><a href="index.html">Reporting centre</a><a href="{profile}.docx">Download Word</a><button onclick="window.print()">Print / Save PDF</button><a href="{BASE}">Observatory</a></nav>'
+    nav=f'<nav><a href="index.html">Reporting centre</a><a href="{profile}.docx">Download Word</a><button onclick="window.print()">Print / Save PDF</button><a href="{BASE}">Observatory</a><a href="{ARCHIVE_DOI}">Archived software v1.0.0</a></nav>'
     parts=[]
     for t,blocks in sections:
         parts.append(('<section class="page-break">' if PAGE_BREAK[profile]==t else '<section>')+'<h2>'+e(t)+'</h2>')
@@ -158,7 +162,7 @@ def build(root,out,pdf_converter=None,preview_fixture=False):
         (out/(k+'.html')).write_text(render_html(k,blocks,d,logo),encoding='utf-8',newline='\n');render_docx(template,out/(k+'.docx'),k,blocks,d)
     links=''.join(f'<section><h2>{html.escape(v)}</h2><nav><a href="{k}.html">Open printable report</a><a href="{k}.docx">Editable Word</a></nav></section>' for k,v in PROFILES.items())
     nav=' · '.join(f'<a href="{BASE+k}">{v}</a>' for k,v in PAGES.items())
-    index=f'<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reporting centre</title><style>{CSS}</style><main><header><img src="{logo}" alt="KWASU crest"><div><small>KWARA STATE UNIVERSITY · DEPARTMENT OF STATISTICS AND MATHEMATICAL SCIENCES</small><h1>Research software impact reporting centre</h1><p>Kabir Opeyemi Olorede · CRAN evidence through {d["cutoff"]}</p></div></header><p>Four report profiles from the same reconciled evidence. Open a report and choose Print / Save PDF, or download its editable Word version.</p>{links}<p>{'Preview: reconstructed fixture from inspected repository values; manifest hashes identify fixture inputs, not remote file bytes.' if preview_fixture else ''}</p><p>{LIMIT}</p><p><a href="source_manifest.json">Source snapshot manifest (SHA-256)</a></p><nav>{nav}</nav><footer>{DISCLAIMER}</footer></main></html>\n'
+    index=f'<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reporting centre</title><style>{CSS}</style><main><header><img src="{logo}" alt="KWASU crest"><div><small>KWARA STATE UNIVERSITY · DEPARTMENT OF STATISTICS AND MATHEMATICAL SCIENCES</small><h1>Research software impact reporting centre</h1><p>Kabir Opeyemi Olorede · CRAN evidence through {d["cutoff"]}</p></div></header><p>Four report profiles from the same reconciled evidence. Open a report and choose Print / Save PDF, or download its editable Word version.</p>{links}<p>{'Preview: reconstructed fixture from inspected repository values; manifest hashes identify fixture inputs, not remote file bytes.' if preview_fixture else ''}</p><p>{LIMIT}</p><p><strong>Cite archived software:</strong> {html.escape(ARCHIVE_CITATION)} <a href="{ARCHIVE_DOI}">Zenodo v1.0.0</a> · <a href="{CONCEPT_DOI}">All versions</a>. {ARCHIVE_NOTE}</p><p><a href="source_manifest.json">Source snapshot manifest (SHA-256)</a></p><nav>{nav}</nav><footer>{DISCLAIMER}</footer></main></html>\n'
     (out/'index.html').write_text(index,encoding='utf-8',newline='\n')
     (out/'source_manifest.json').write_text(json.dumps({'preview_fixture':preview_fixture,'cran_cutoff':d['cutoff'],'scholarly_snapshot':d['schmeta']['snapshot_utc'],'peer_cache_cutoff':d['peer_cutoff'],'scientific_snapshot':d['sci']['snapshot_date'],'source_sha256':d['sources']},indent=2)+'\n',encoding='utf-8',newline='\n')
     if pdf_converter:
@@ -180,6 +184,19 @@ def link(root):
         if marker not in s: p.write_text(s.replace('</header>',block+'</header>',1),encoding='utf-8',newline='\n')
     p=root/'README.md';s=p.read_text(encoding='utf-8');
     if marker not in s: p.write_text(s.rstrip()+'\n\n'+marker+'\n## Academic and institutional impact reports\n\n[Reporting centre]('+BASE+'reports/index.html)\n\nFour report profiles from a common reconciled snapshot.\n',encoding='utf-8',newline='\n')
+    # WP15: restore citation links after the normal overview and README rebuild.
+    doi_marker='<!-- wp15-archive-citation -->'
+    p=root/'docs/index.html'; s=p.read_text(encoding='utf-8')
+    require(s.count('</header>')==1,'Unexpected overview header')
+    if doi_marker not in s:
+        badge=f'<a href="{ARCHIVE_DOI}" style="display:inline-block;background:#176144;color:white;padding:3px 8px;border-radius:4px;font-size:12px;text-decoration:none">DOI {ARCHIVE_DOI.rsplit("/",2)[-2]}/{ARCHIVE_DOI.rsplit("/",1)[-1]}</a>'
+        citation=doi_marker+f'<p>{badge} · <a href="{CONCEPT_DOI}">All versions</a></p><p><small>{html.escape(ARCHIVE_CITATION)}<br>{html.escape(ARCHIVE_NOTE)}</small></p>'
+        p.write_text(s.replace('</header>',citation+'</header>',1),encoding='utf-8',newline='\n')
+    p=root/'README.md'; s=p.read_text(encoding='utf-8')
+    if doi_marker not in s:
+        block=f'\n\n{doi_marker}\n## Cite the observatory\n\n[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25053092.svg)]({ARCHIVE_DOI})\n\n{ARCHIVE_CITATION}\n\n[All versions]({CONCEPT_DOI}). {ARCHIVE_NOTE}\n'
+        p.write_text(s.rstrip()+block,encoding='utf-8',newline='\n')
+    print('WP15 DOI INTEGRATION: PASS | overview and README; frozen scientific page unchanged')
     print('WP14 NAVIGATION: PASS | four dynamic dashboards and README; frozen scientific page unchanged')
 
 def main():

@@ -9,3 +9,9 @@ Local preview outside repository: `python scripts/reporting/build_reports.py --r
 Tests: `python scripts/reporting/../../tests/test_reporting.py .` (or `python tests/test_reporting.py .`).
 
 The annual report covers observed calendar years through the source cutoff, including a clearly labelled year-to-date current year, not a forecast. All download events are mirror observations, not people, installations or verified institutional users. No composite impact score or general methodological superiority is claimed. Reports are personal research documents, not official KWASU publications.
+
+## Permanent archival citation
+
+Olorede, K. O. (2026). Research Software Adoption and Impact Observatory (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25053092
+
+Concept DOI: https://doi.org/10.5281/zenodo.25053091. Both DataCite records were reported findable with HTTP 200 on 10 December 2026. The curated archive is separate from the live monitoring service: record each live report cut-off and source commit. The MIT/CC BY 4.0 component assignments apply as specified in the archived licence-scope document, not indiscriminately to the live repository. Do not rewrite the release tag, ZIP or frozen scientific evidence.
