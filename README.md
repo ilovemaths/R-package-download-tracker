@@ -9,15 +9,15 @@ Department of Statistics and Mathematical Sciences, Kwara State University, Nige
 
 Public research software monitoring for the ilovemaths R package portfolio. Personal research software monitoring initiative; not an official university publication.
 
-**CRAN data through:** 2026-12-10 (UTC).  **Public metrics snapshot:** 2026-12-12T20:47:35Z.
+**CRAN data through:** 2026-12-11 (UTC).  **Public metrics snapshot:** 2026-12-13T19:59:29Z.
 
-**Combined recorded CRAN downloads:** 3,089
+**Combined recorded CRAN downloads:** 3,103
 
 | Package | Total CRAN | Last 7 days | Last 30 days | Release assets downloads | Stars | Forks | Codecov badge |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| risdr | 1,343 | 68 | 360 | 0 | 0 | 0 | 90% |
-| spfcICOMP | 915 | 52 | 290 | 0 | 0 | 0 | 55% |
-| ssurvdr | 831 | 56 | 355 | 0 | 0 | 0 | 84% |
+| risdr | 1,351 | 66 | 355 | 0 | 0 | 0 | 90% |
+| spfcICOMP | 918 | 48 | 283 | 0 | 0 | 0 | 55% |
+| ssurvdr | 834 | 45 | 348 | 0 | 0 | 0 | 84% |
 
 ## Download history
 
